@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>ABC Music Player</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--surface:rgba(19,27,40,.82);--surface-2:#151f2e;--surface-3:#1b293a;--text:#f3f6fb;--muted:#8e9bad;--accent:#a7f3c0;--accent-strong:#69dfa0;--line:rgba(148,169,195,.15);--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -8%,rgba(68,105,139,.28),transparent 42%),radial-gradient(ellipse at 100% 18%,rgba(56,111,91,.13),transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+button,input{font:inherit}.wrap{width:min(1240px,100%);margin:auto;padding:34px 24px 56px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.title{font-size:30px;font-weight:850;letter-spacing:.11em}.title:after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 4px 7px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}.main{min-width:0}
+.player,.playlist{background:linear-gradient(145deg,rgba(24,34,49,.94),rgba(15,22,33,.94));border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.player{padding:25px;position:sticky;top:14px;z-index:3}.track-heading{display:flex;align-items:center;gap:15px;margin-bottom:24px}.music-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#b6f5ca,#65d99a);color:#10251c;font-size:27px;box-shadow:0 8px 24px #70e4a326}.track-name{font-size:22px;font-weight:780;letter-spacing:-.035em;overflow-wrap:anywhere}.track-sub{font-size:12px;color:var(--muted);margin-top:3px}
+audio{display:none}.transport{display:flex;align-items:center;gap:17px}.play-btn{width:58px;height:58px;flex:0 0 58px;border:0;border-radius:19px;background:linear-gradient(145deg,#b9f6ce,#78e4a6);color:#10251c;font-size:22px;font-weight:800;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px #70e4a326;transition:transform .18s,filter .18s}.play-btn:hover{filter:brightness(1.06);transform:translateY(-2px)}.play-btn:active{transform:scale(.96)}
+.seek-area{flex:1;min-width:0}.seek{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}.seek::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--accent-strong) 0%,var(--accent-strong) var(--progress,0%),#344154 var(--progress,0%),#344154 100%)}.seek::-moz-range-track{height:8px;border-radius:99px;background:#344154}.seek::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent-strong)}.seek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#f4fff8;border:5px solid var(--accent-strong);margin-top:-7px;box-shadow:0 2px 10px #0008}.seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f4fff8;border:5px solid var(--accent-strong);box-shadow:0 2px 10px #0008}.time-row{display:flex;justify-content:space-between;color:#9ba9bb;font-size:12px;font-variant-numeric:tabular-nums;margin-top:-2px}
+.bottom-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:23px;padding-top:19px;border-top:1px solid var(--line)}.toggles{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.toggle{min-width:180px;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);cursor:pointer;user-select:none;transition:border-color .2s,background .2s,transform .2s}.toggle:hover{border-color:rgba(167,243,192,.38);background:rgba(167,243,192,.045);transform:translateY(-1px)}.toggle input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.switch-track{position:relative;display:inline-flex;align-items:center;width:42px;height:25px;flex:0 0 42px;padding:3px;border-radius:99px;background:#344154;border:1px solid #435168;transition:background .22s,border-color .22s}.switch-track:after{content:"";width:17px;height:17px;border-radius:50%;background:#aab5c4;box-shadow:0 1px 4px #0005;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s}.toggle input:checked+.switch-track{background:var(--accent-strong);border-color:var(--accent-strong)}.toggle input:checked+.switch-track:after{transform:translateX(17px);background:#10251c}.toggle input:focus-visible+.switch-track{outline:3px solid #a7f3c066;outline-offset:3px}.setting-copy{display:flex;flex-direction:column;gap:1px}.setting-title{font-size:13px;font-weight:680;color:#e8edf5;line-height:1.35}.setting-state{font-size:11px;color:var(--muted)}.toggle:has(input:checked){border-color:rgba(105,223,160,.32);background:rgba(105,223,160,.055)}.toggle:has(input:checked) .setting-state{color:var(--accent)}.volume-wrap{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.025)}.volume{width:94px;accent-color:var(--accent-strong);cursor:pointer}
+.playlist{padding:20px;position:sticky;top:14px}.playlist-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px}.playlist h2{font-size:15px;font-weight:750;margin:0}.playlist-count{font-size:11px;color:var(--muted);padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05)}.playlist-tools{display:flex;align-items:center;gap:7px}.icon-mode{width:36px;height:36px;display:grid;place-items:center;border:1px solid transparent;border-radius:11px;background:transparent;color:#8e9bad;cursor:pointer;transition:color .18s,background .18s,border-color .18s,transform .18s}.icon-mode svg{width:19px;height:19px;display:block}.icon-mode:hover{color:var(--text);background:rgba(255,255,255,.06)}.icon-mode.active{color:var(--accent);background:rgba(105,223,160,.11);border-color:rgba(105,223,160,.3);box-shadow:0 0 18px rgba(105,223,160,.08)}.icon-mode:active{transform:scale(.94)}.icon-mode:focus-visible{outline:3px solid #a7f3c066;outline-offset:2px}.track-list{display:flex;flex-direction:column;gap:8px}.track-item{width:100%;border:1px solid transparent;border-radius:15px;padding:13px;text-align:left;background:rgba(255,255,255,.035);color:var(--text);cursor:pointer;font:inherit;display:flex;gap:11px;align-items:center;transition:background .18s,border-color .18s,transform .18s}.track-item:hover{border-color:rgba(167,243,192,.25);background:rgba(255,255,255,.065);transform:translateY(-1px)}.track-item.active{border-color:rgba(105,223,160,.42);background:linear-gradient(110deg,rgba(105,223,160,.13),rgba(105,223,160,.045))}.track-number{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.055);color:var(--muted);font-size:11px;font-weight:700;flex:0 0 29px}.track-item.active .track-number{background:var(--accent-strong);color:#10251c}.track-label{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.lyrics{margin:18px auto 0;max-width:760px;padding:18vh 8px;min-height:65vh;overflow:hidden;mask-image:linear-gradient(transparent 0%,black 10%,black 90%,transparent 100%)}.lyrics[hidden]{display:none}.line{text-align:center;padding:13px 9px;margin:5px 0;border-radius:12px;opacity:.48;transform:scale(.97);transition:all .25s;scroll-margin:40vh}.en{font-size:clamp(18px,3.5vw,25px);font-weight:700;line-height:1.4;color:#c4ccda}.ko{font-size:clamp(14px,2.8vw,18px);font-weight:500;line-height:1.5;color:#9ca8ba;margin-top:5px}.line.past{opacity:.6}.line.past .en{color:#aeb8c8}.line.past .ko{color:#8793a6}.line.future{opacity:.58}.line.active{opacity:1;transform:scale(1.02);background:#9ee6b00c;box-shadow:inset 0 0 0 1px #9ee6b022}.line.active .en{color:var(--accent);text-shadow:0 0 22px #9ee6b033}.line.active .ko{color:#f1f4f8}
+@media(max-width:760px){.wrap{padding:20px 13px 34px}.layout{grid-template-columns:1fr}.playlist{position:static;grid-row:1}.player{position:sticky;top:6px;padding:17px}.playlist{padding:15px}.track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.track-item{padding:10px}.title{font-size:25px}.lyrics{padding:16vh 3px}.toggle{min-width:0;flex:1}.toggles{width:100%}.bottom-controls{align-items:stretch}.volume-wrap{justify-content:flex-end}}
+@media(max-width:440px){.transport{gap:11px}.play-btn{width:49px;height:49px;flex-basis:49px;border-radius:16px}.track-heading{margin-bottom:17px}.track-name{font-size:19px}.toggle{padding:10px 11px;gap:9px}.setting-title{font-size:12px}.setting-state{font-size:10px}.switch-track{width:38px;height:23px;flex-basis:38px}.switch-track:after{width:15px;height:15px}.toggle input:checked+.switch-track:after{transform:translateX(15px)}.volume-wrap{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="title">ABC</div></header>
+  <div class="layout">
+    <main class="main">
+      <section class="player" aria-label="음악 플레이어">
+        <div class="track-heading">
+          <div class="music-icon">♫</div>
+          <div><div class="track-name" id="trackName">fomo</div><div class="track-sub" id="trackInfo">재생 준비됨</div></div>
+        </div>
+        <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+        <div class="transport">
+          <button class="play-btn" id="playBtn" type="button" aria-label="재생">▶</button>
+          <div class="seek-area">
+            <input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
+            <div class="time-row"><span id="currentTime">00:00</span><span id="duration">00:00</span></div>
+          </div>
+        </div>
+        <div class="bottom-controls">
+          <div class="toggles">
+            <label class="toggle" id="earlyWrap" for="early">
+              <input id="early" type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="setting-copy"><span class="setting-title">가사 미리 보기</span><span class="setting-state" id="earlyState">1초 먼저 표시</span></span>
+            </label>
+          </div>
+          <label class="volume-wrap">볼륨 <input class="volume" id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+        </div>
+      </section>
+      <main class="lyrics" id="lyrics" aria-live="off"></main>
+    </main>
+    <aside class="playlist" aria-label="재생 목록">
+      <div class="playlist-head">
+        <h2>재생 목록</h2>
+        <div class="playlist-tools" role="group" aria-label="재생 옵션">
+          <button class="icon-mode" id="repeatTrackBtn" type="button" aria-label="현재 곡 반복 끄기" aria-pressed="false" title="현재 곡 반복">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+          </button>
+          <button class="icon-mode" id="shuffleBtn" type="button" aria-label="셔플 끄기, 현재 순차 재생" aria-pressed="false" title="셔플 재생">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="M18 2l4 4-4 4"/><path d="M2 18h2.5a6 6 0 0 0 4.24-1.76L17.26 7.7A6 6 0 0 1 21.5 6H22"/><path d="M2 6h2.5a6 6 0 0 1 4.24 1.76"/><path d="M14.5 16.24A6 6 0 0 0 18.74 18H22"/></svg>
+          </button>
+          <span class="playlist-count" id="playlistCount">02 TRACKS</span>
+        </div>
+      </div>
+      <div class="track-list" id="trackList"></div>
+    </aside>
+  </div>
+</div>
+<script>
+const tracks = [
+  {id:'fomo', name:'fomo', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/fomo.mp3', hasLyrics:true},
+  {id:'isq-hypnotic', name:'isq-hypnotic', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/isq-hypnotic.mp3', hasLyrics:false}
+];
+const entries = [
+  {t: 5.7, en: "Yeah, I'm gone", ko: '그래, 난 이미 떠났어.'},
+  {t: 7.48, en: 'Yeah, yeah, yeah', ko: '그래, 그래, 그래.'},
+  {t: 9.0, en: "Kickin' like a timepiece,", ko: '시계처럼 정확하게 움직여,'},
+  {t: 10.18, en: 'risks glow digital', ko: '위험마저 디지털처럼 빛나.'},
+  {t: 11.34, en: 'Numbers do gymnastics, flip mode pivotal', ko: '숫자들이 곡예하듯 뒤집혀, 판세를 결정해.'},
+  {t: 13.72, en: 'Never play minimal, digits look biblical', ko: '소극적으로 움직이지 않아, 숫자들은 성경처럼 거대해 보여.'},
+  {t: 16.09, en: "Talkin' bout the moves,", ko: '내 움직임에 대해 말하자면,'},
+  {t: 16.97, en: 'my momentum stays cyclical', ko: '내 추진력은 계속 순환해.'},
+  {t: 18.51, en: 'High stakes, every bet look critical', ko: '판돈이 큰 상황, 모든 베팅이 중대해 보여.'},
+  {t: 20.89, en: 'Hands in the pot,', ko: '판돈이 걸린 곳에 손을 얹고,'},
+  {t: 21.77, en: 'every play stay mythical', ko: '모든 플레이가 전설처럼 남아.'},
+  {t: 23.23, en: 'Pressure like a diamond,', ko: '다이아몬드 같은 압박 속에서도,'},
+  {t: 24.13, en: 'yeah I rise individual', ko: '그래, 난 남들과 다르게 치고 올라가.'},
+  {t: 25.62, en: "Talkin' like they in it,", ko: '그들은 마치 자기들도 참여한 것처럼 말하지만,'},
+  {t: 26.48, en: 'but they spectate typical', ko: '늘 구경만 하는 게 보통이지.'},
+  {t: 28.74, en: 'Check the location, penthouse visuals', ko: '장소를 확인해 봐, 펜트하우스의 풍경이 펼쳐져.'},
+  {t: 30.94, en: "Boardroom visions, eels stay residual FOMO got him twitchin',", ko: '이사회실의 큰 그림, 뱀장어처럼 남아 있는 것들… FOMO에 사로잡힌 그는 안절부절못해.'},
+  {t: 34.27, en: 'every scene look pivotal', ko: '모든 장면이 결정적인 순간처럼 보여.'},
+  {t: 35.67, en: 'Tryna catch the wave but they sink so pitiful', ko: '파도를 잡으려 하지만, 그들은 한심하게 가라앉아.'},
+  {t: 38.11, en: 'Rips stay aquatic, shit stay hypnotic', ko: '물살은 거세고, 분위기는 정신을 홀려.'},
+  {t: 40.41, en: 'Formula exotic, every play look melodic', ko: '방식은 독특하고, 모든 플레이는 멜로디처럼 흘러.'},
+  {t: 42.78, en: 'Style stay iconic, blueprint robotic', ko: '스타일은 상징적이고, 설계도는 기계처럼 정교해.'},
+  {t: 45.18, en: 'They be in the comments but the real ones solid', ko: '댓글창에서 떠들어도, 진짜배기들은 흔들림 없어.'},
+  {t: 47.6, en: 'digits in the vault like a hacker', ko: '금고 속 숫자들은 해커가 숨겨둔 것처럼 쌓여 있어.'},
+  {t: 49.06, en: "on a mission I ain't check the total,", ko: '임무를 수행하는 동안 난 총액을 확인하지 않아.'},
+  {t: 50.85, en: "my accountant do the vision movin' like a phantom,", ko: '내 회계사가 상황을 파악하지. 난 유령처럼 움직여.'},
+  {t: 53.21, en: "never post up, I position FOMO got them twitchin',", ko: '드러내지 않고 자리를 잡아. FOMO에 사로잡힌 그들은 안절부절못해.'},
+  {t: 55.61, en: 'yeah, they do the transmission', ko: '그래, 그들은 소문을 퍼뜨리지.'},
+  {t: 57.09, en: 'Front row tickets, but they never in the picture', ko: '맨 앞줄 티켓을 가졌지만, 정작 사진 속에는 없어.'},
+  {t: 59.41, en: "Tryna' catch the frame,", ko: '그 순간을 포착하려 하지만,'},
+  {t: 60.33, en: 'but the moment hit quicker', ko: '순간은 더 빠르게 지나가.'},
+  {t: 61.84, en: 'Ghost in the system,', ko: '시스템 속 유령처럼 존재하지만,'},
+  {t: 62.72, en: 'but I orchestrate the mixture', ko: '그 조합을 지휘하는 건 바로 나야.'},
+  {t: 64.22, en: 'Legacy cemented, every bop paints scriptures', ko: '유산은 단단히 새겨졌고, 모든 비트는 경전처럼 이야기를 써 내려가.'},
+  {t: 66.62, en: 'Need a elevation, yeah the numbers keep running', ko: '더 높은 곳으로 올라가야 해, 숫자는 계속 늘어나.'},
+  {t: 68.94, en: 'Heard they talking plays,', ko: '그들이 작전에 대해 떠든다는 건 들었지만,'},
+  {t: 69.82, en: 'but they moving redundant', ko: '그들의 움직임은 늘 똑같고 진부해.'},
+  {t: 71.3, en: 'Time on my wrist,', ko: '내 손목 위의 시간은,'},
+  {t: 72.18, en: 'no tick just humming', ko: '초침 소리 없이 웅웅 울릴 뿐이야.'},
+  {t: 73.65, en: 'Formal hit they stole,', ko: '그들이 훔친 공식적인 히트곡은,'},
+  {t: 74.61, en: 'now they post start drumming', ko: '이제 그들의 게시물에 북소리가 울리기 시작해.'},
+  {t: 76.11, en: "Came from the side where the odds ain't even", ko: '가능성이 공평하지 않았던 곳에서 시작했어.'},
+  {t: 78.41, en: 'Now I got the top spot,', ko: '이제 정상의 자리를 차지했고,'},
+  {t: 79.75, en: 'air feels sweeter', ko: '공기마저 더 달콤하게 느껴져.'},
+  {t: 80.83, en: 'Watch for the leeches,', ko: '기생충 같은 사람들을 조심해,'},
+  {t: 82.03, en: 'lurk like creepers', ko: '몰래 숨어다니는 그림자처럼.'},
+  {t: 83.17, en: 'Never show the deck,', ko: '패를 절대 보여주지 않아,'},
+  {t: 84.09, en: 'but the game stay deeper', ko: '하지만 게임은 훨씬 더 깊고 복잡해.'},
+  {t: 85.59, en: 'Price tag heavy, so they watch with precision', ko: '가격표가 묵직하니, 사람들은 아주 세밀하게 지켜봐.'},
+  {t: 87.95, en: "Talkin' like they got it,", ko: '자기들이 가진 것처럼 말하지만,'},
+  {t: 88.83, en: 'but they pockets stay timid', ko: '주머니 사정은 여전히 초라해.'},
+  {t: 90.35, en: 'Move like a boss,', ko: '보스처럼 움직이고,'},
+  {t: 91.28, en: 'every car stay hidden FOMO got him nervous,', ko: '차들은 모두 모습을 감춰. FOMO에 사로잡힌 그는 불안해하고,'},
+  {t: 93.6, en: "now the palm start slippin'", ko: '이제 손바닥에 땀이 나기 시작해.'},
+  {t: 95.04, en: 'Slide through the city,', ko: '도시를 미끄러지듯 지나가고,'},
+  {t: 96.0, en: "whole lane stay clearins'", ko: '차선은 온통 깨끗하게 비어 있어.'},
+  {t: 97.52, en: 'Every move major, whole brand got clearance', ko: '모든 움직임은 중요하고, 브랜드 전체가 인정받았어.'},
+  {t: 99.84, en: 'Flight mode active, they stuck in interference', ko: '비행 모드는 활성화됐고, 그들은 간섭 속에 갇혀 있어.'},
+  {t: 102.26, en: "Headlines printin', but the truth stay fearless", ko: '헤드라인은 계속 찍혀 나오지만, 진실은 두려움이 없어.'},
+  {t: 104.6, en: 'Back-to-back meetings, digits flip automatically', ko: '연이은 회의 속에서 숫자들은 자동으로 바뀌어.'},
+  {t: 106.96, en: 'Never chase hype, let the numbers do the magic', ko: '유행을 좇지 않아, 숫자들이 마법을 부리게 둬.'},
+  {t: 109.34, en: 'Talking like they tapped in,', ko: '그들은 상황을 잘 아는 척 말하지만,'},
+  {t: 110.52, en: 'but they moving static FOMO got them tripping,', ko: '정작 제자리걸음이야. FOMO에 사로잡혀 허둥대며,'},
+  {t: 112.6, en: 'tryna match my habits', ko: '내 습관을 따라 하려고 해.'},
+  {t: 113.83, en: 'No posts, no flex,', ko: '게시물도 자랑도 없이,'},
+  {t: 114.97, en: 'just results stay graphic', ko: '결과만 선명하게 드러나.'},
+  {t: 116.49, en: 'Visions so clear, every step cinematic', ko: '비전은 아주 선명하고, 모든 발걸음은 영화 같아.'},
+  {t: 118.85, en: 'Billboard-certified, names stay classic', ko: '빌보드가 인정한 수준, 이름은 오래도록 명성을 유지해.'},
+  {t: 121.23, en: 'Top-tier status, yeah, the moment feel drastic, yuh', ko: '최정상급 지위, 그래, 이 순간은 엄청나게 극적이야, yeah.'},
+  {t: 125.09, en: 'Yeah, the moment feel drastic, yuh', ko: '그래, 이 순간은 엄청나게 극적이야, yeah.'},
+  {t: 127.46, en: 'Yeah, the moment feel drastic, yuh', ko: '그래, 이 순간은 엄청나게 극적이야, yeah.'},
+  {t: 129.84, en: 'Yeah, the moment feel drastic, yuh, yuh, yuh', ko: '그래, 이 순간은 엄청나게 극적이야, yeah, yeah, yeah.'},
+  {t: 133.99, en: 'Yeah, yeah, yeah, yeah', ko: '그래, 그래, 그래, 그래.'},
+  {t: 138.75, en: 'Yeah, yeah, yeah', ko: '그래, 그래, 그래.'}
+];
+const root=document.getElementById('lyrics');
+const audio=document.getElementById('audio');
+const playBtn=document.getElementById('playBtn');
+const seek=document.getElementById('seek');
+const currentTimeEl=document.getElementById('currentTime');
+const durationEl=document.getElementById('duration');
+const trackName=document.getElementById('trackName');
+const trackInfo=document.getElementById('trackInfo');
+const early=document.getElementById('early');
+const earlyWrap=document.getElementById('earlyWrap');
+const repeatTrackBtn=document.getElementById('repeatTrackBtn');
+const shuffleBtn=document.getElementById('shuffleBtn');
+const earlyState=document.getElementById('earlyState');
+const volume=document.getElementById('volume');
+const trackList=document.getElementById('trackList');
+const playlistCount=document.getElementById('playlistCount');
+let shuffleEnabled=false;
+// 0: 반복 끔, 1: 한 곡 반복, 2: 전체 반복
+let repeatMode=0;
+let currentTrack=tracks[0];
+let active=-1;
+let nodes=[];
+
+function fmt(s){if(!Number.isFinite(s))return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function renderLyrics(){
+  root.replaceChildren();nodes=[];active=-1;
+  if(!currentTrack.hasLyrics){root.hidden=true;return}
+  root.hidden=false;
+  nodes=entries.map((e,i)=>{
+    const d=document.createElement('section');d.className='line future';d.dataset.i=i;
+    const en=document.createElement('div');en.className='en';en.textContent=e.en;
+    const ko=document.createElement('div');ko.className='ko';ko.textContent=e.ko;
+    d.append(en,ko);root.appendChild(d);return d;
+  });
+}
+function renderPlaylist(){
+  trackList.replaceChildren();
+  playlistCount.textContent=String(tracks.length).padStart(2,'0')+' TRACKS';
+  tracks.forEach((track,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='track-item'+(track.id===currentTrack.id?' active':'');
+    b.setAttribute('aria-pressed',track.id===currentTrack.id?'true':'false');
+    const num=document.createElement('span');num.className='track-number';num.textContent=String(i+1).padStart(2,'0');
+    const name=document.createElement('span');name.className='track-label';name.textContent=track.name;
+    b.append(num,name);b.addEventListener('click',()=>selectTrack(track));trackList.appendChild(b);
+  });
+}
+function selectTrack(track, autoplay=false){
+  const wasPlaying=autoplay||!audio.paused;
+  currentTrack=track;audio.pause();audio.src=track.src;audio.load();
+  trackName.textContent=track.name;
+  trackInfo.textContent=track.hasLyrics?'영어 가사 · 한국어 뜻':'가사 없음';
+  earlyWrap.hidden=!track.hasLyrics;
+  seek.value=0;seek.style.setProperty('--progress','0%');
+  currentTimeEl.textContent='00:00';durationEl.textContent='00:00';
+  renderLyrics();renderPlaylist();update();
+  if(wasPlaying)audio.play().catch(()=>{});
+}
+function update(){
+  const duration=audio.duration;
+  const now=audio.currentTime||0;
+  currentTimeEl.textContent=fmt(now);
+  durationEl.textContent=fmt(duration);
+  if(Number.isFinite(duration)&&duration>0){
+    seek.max=duration;seek.value=now;
+    seek.style.setProperty('--progress',(now/duration*100)+'%');
+  }else{seek.max=100;seek.value=0;seek.style.setProperty('--progress','0%')}
+  if(!currentTrack.hasLyrics)return;
+  const t=now+(early.checked?1:0);let idx=-1;
+  for(let i=0;i<entries.length;i++){if(entries[i].t<=t)idx=i;else break}
+  if(idx!==active){
+    active=idx;
+    nodes.forEach((n,i)=>n.className='line '+(i===idx?'active':i<idx?'past':'future'));
+    if(idx>=0)nodes[idx].scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+playBtn.addEventListener('click',()=>{
+  if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+});
+audio.addEventListener('play',()=>{playBtn.textContent='Ⅱ';playBtn.setAttribute('aria-label','일시정지')});
+audio.addEventListener('pause',()=>{playBtn.textContent='▶';playBtn.setAttribute('aria-label','재생')});
+audio.addEventListener('timeupdate',update);
+audio.addEventListener('durationchange',update);
+audio.addEventListener('loadedmetadata',update);
+audio.addEventListener('seeked',update);
+function playNextTrack(){
+  const currentIndex=tracks.findIndex(track=>track.id===currentTrack.id);
+  let nextIndex=currentIndex+1;
+  if(shuffleEnabled){
+    if(tracks.length<2){
+      if(repeatMode===2)selectTrack(currentTrack,true);
+      return;
+    }
+    do{nextIndex=Math.floor(Math.random()*tracks.length)}while(nextIndex===currentIndex);
+  }else if(nextIndex>=tracks.length){
+    if(repeatMode===2)nextIndex=0;
+    else{
+      playBtn.textContent='▶';playBtn.setAttribute('aria-label','재생');
+      nodes.forEach(n=>n.classList.remove('active'));
+      return;
+    }
+  }
+  selectTrack(tracks[nextIndex],true);
+}
+function updateRepeatButton(){
+  const labels=['반복 끔','한 곡 반복','전체 반복'];
+  const icons=[
+    '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+    '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
+    '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'
+  ];
+  repeatTrackBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[repeatMode]+'</svg>';
+  repeatTrackBtn.classList.toggle('active',repeatMode!==0);
+  repeatTrackBtn.dataset.mode=String(repeatMode);
+  repeatTrackBtn.setAttribute('aria-pressed',repeatMode!==0?'true':'false');
+  repeatTrackBtn.setAttribute('aria-label',labels[repeatMode]);
+  repeatTrackBtn.title=labels[repeatMode];
+  audio.loop=repeatMode===1;
+}
+repeatTrackBtn.addEventListener('click',()=>{
+  repeatMode=(repeatMode+1)%3;
+  updateRepeatButton();
+});
+shuffleBtn.addEventListener('click',()=>{
+  shuffleEnabled=!shuffleEnabled;
+  shuffleBtn.classList.toggle('active',shuffleEnabled);
+  shuffleBtn.setAttribute('aria-pressed',shuffleEnabled?'true':'false');
+  shuffleBtn.setAttribute('aria-label',shuffleEnabled?'셔플 재생 켜짐':'셔플 재생 꺼짐, 순차 재생');
+  shuffleBtn.title=shuffleEnabled?'랜덤 셔플 재생 중':'순차 재생 중';
+});
+audio.addEventListener('ended',()=>{
+  if(repeatMode===1)return;
+  playNextTrack();
+});
+seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value)});
+early.addEventListener('change',()=>{earlyState.textContent=early.checked?'1초 먼저 표시':'실시간 표시';update()});
+volume.addEventListener('input',()=>{audio.volume=Number(volume.value)});
+audio.volume=1;
+renderLyrics();renderPlaylist();updateRepeatButton();selectTrack(tracks[0]);
+</script>
+</body>
+</html>
