@@ -19,6 +19,10 @@ audio{display:none}.transport{display:flex;align-items:center;gap:17px}.play-btn
 .bottom-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:23px;padding-top:19px;border-top:1px solid var(--line)}.toggles{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.toggle{min-width:180px;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);cursor:pointer;user-select:none;transition:border-color .2s,background .2s,transform .2s}.toggle:hover{border-color:rgba(167,243,192,.38);background:rgba(167,243,192,.045);transform:translateY(-1px)}.toggle input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.switch-track{position:relative;display:inline-flex;align-items:center;width:42px;height:25px;flex:0 0 42px;padding:3px;border-radius:99px;background:#344154;border:1px solid #435168;transition:background .22s,border-color .22s}.switch-track:after{content:"";width:17px;height:17px;border-radius:50%;background:#aab5c4;box-shadow:0 1px 4px #0005;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s}.toggle input:checked+.switch-track{background:var(--accent-strong);border-color:var(--accent-strong)}.toggle input:checked+.switch-track:after{transform:translateX(17px);background:#10251c}.toggle input:focus-visible+.switch-track{outline:3px solid #a7f3c066;outline-offset:3px}.setting-copy{display:flex;flex-direction:column;gap:1px}.setting-title{font-size:13px;font-weight:680;color:#e8edf5;line-height:1.35}.setting-state{font-size:11px;color:var(--muted)}.toggle:has(input:checked){border-color:rgba(105,223,160,.32);background:rgba(105,223,160,.055)}.toggle:has(input:checked) .setting-state{color:var(--accent)}.volume-wrap{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.025)}.volume{width:94px;accent-color:var(--accent-strong);cursor:pointer}
 .playlist{padding:20px;position:sticky;top:14px}.playlist-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px}.playlist h2{font-size:15px;font-weight:750;margin:0}.playlist-count{font-size:11px;color:var(--muted);padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05)}.playlist-tools{display:flex;align-items:center;gap:7px}.icon-mode{width:36px;height:36px;display:grid;place-items:center;border:1px solid transparent;border-radius:11px;background:transparent;color:#8e9bad;cursor:pointer;transition:color .18s,background .18s,border-color .18s,transform .18s}.icon-mode svg{width:19px;height:19px;display:block}.icon-mode:hover{color:var(--text);background:rgba(255,255,255,.06)}.icon-mode.active{color:var(--accent);background:rgba(105,223,160,.11);border-color:rgba(105,223,160,.3);box-shadow:0 0 18px rgba(105,223,160,.08)}.icon-mode:active{transform:scale(.94)}.icon-mode:focus-visible{outline:3px solid #a7f3c066;outline-offset:2px}.track-list{display:flex;flex-direction:column;gap:8px}.track-item{width:100%;border:1px solid transparent;border-radius:15px;padding:13px;text-align:left;background:rgba(255,255,255,.035);color:var(--text);cursor:pointer;font:inherit;display:flex;gap:11px;align-items:center;transition:background .18s,border-color .18s,transform .18s}.track-item:hover{border-color:rgba(167,243,192,.25);background:rgba(255,255,255,.065);transform:translateY(-1px)}.track-item.active{border-color:rgba(105,223,160,.42);background:linear-gradient(110deg,rgba(105,223,160,.13),rgba(105,223,160,.045))}.track-number{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.055);color:var(--muted);font-size:11px;font-weight:700;flex:0 0 29px}.track-item.active .track-number{background:var(--accent-strong);color:#10251c}.track-label{font-size:13px;font-weight:700;overflow-wrap:anywhere}
 .lyrics{margin:18px auto 0;max-width:760px;padding:18vh 8px;min-height:65vh;overflow:hidden;mask-image:linear-gradient(transparent 0%,black 10%,black 90%,transparent 100%)}.lyrics[hidden]{display:none}.line{text-align:center;padding:13px 9px;margin:5px 0;border-radius:12px;opacity:.48;transform:scale(.97);transition:all .25s;scroll-margin:40vh}.en{font-size:clamp(18px,3.5vw,25px);font-weight:700;line-height:1.4;color:#c4ccda}.ko{font-size:clamp(14px,2.8vw,18px);font-weight:500;line-height:1.5;color:#9ca8ba;margin-top:5px}.line.past{opacity:.6}.line.past .en{color:#aeb8c8}.line.past .ko{color:#8793a6}.line.future{opacity:.58}.line.active{opacity:1;transform:scale(1.02);background:#9ee6b00c;box-shadow:inset 0 0 0 1px #9ee6b022}.line.active .en{color:var(--accent);text-shadow:0 0 22px #9ee6b033}.line.active .ko{color:#f1f4f8}
+.lyrics.static-lyrics{padding:28px 8px;min-height:0;overflow:visible;mask-image:none}
+.static-lyrics .line{opacity:1;transform:none;padding:7px 9px;margin:0}
+.static-lyrics .ko{font-size:clamp(16px,2.6vw,19px);line-height:1.65;color:#dce4ef;margin:0}
+
 @media(max-width:760px){.wrap{padding:20px 13px 34px}.layout{grid-template-columns:1fr}.playlist{position:static;grid-row:1}.player{position:sticky;top:6px;padding:17px}.playlist{padding:15px}.track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.track-item{padding:10px}.title{font-size:25px}.lyrics{padding:16vh 3px}.toggle{min-width:0;flex:1}.toggles{width:100%}.bottom-controls{align-items:stretch}.volume-wrap{justify-content:flex-end}}
 @media(max-width:440px){.transport{gap:11px}.play-btn{width:49px;height:49px;flex-basis:49px;border-radius:16px}.track-heading{margin-bottom:17px}.track-name{font-size:19px}.toggle{padding:10px 11px;gap:9px}.setting-title{font-size:12px}.setting-state{font-size:10px}.switch-track{width:38px;height:23px;flex-basis:38px}.switch-track:after{width:15px;height:15px}.toggle input:checked+.switch-track:after{transform:translateX(15px)}.volume-wrap{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
@@ -75,7 +79,49 @@ audio{display:none}.transport{display:flex;align-items:center;gap:17px}.play-btn
 <script>
 const tracks = [
   {id:'fomo', name:'fomo', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/fomo.mp3', hasLyrics:true},
-  {id:'isq-hypnotic', name:'isq-hypnotic', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/isq-hypnotic.mp3', hasLyrics:false}
+  {id:'isq-hypnotic', name:'isq-hypnotic', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/isq-hypnotic.mp3', hasLyrics:false},
+  {id:'wendy', name:'wendy', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/wendy.mp3', hasLyrics:false},
+  {id:'can-spring', name:'캔 - 내생에 봄날은', src:'https://raw.githubusercontent.com/abcabc1245/abc/main/%EC%BA%94%20-%20%EB%82%B4%EC%83%9D%EC%97%90%20%EB%B4%84%EB%82%A0%EC%9D%80.mp3', hasLyrics:true, staticLyrics:[
+    '비린내 나는 부둣가를',
+    '내 세상처럼 누벼가며',
+    '두 주먹으로 또 하루를 겁 없이 살아간다',
+    '희망도 없고 꿈도 없이',
+    '사랑에 속고 돈에 울고',
+    '기막힌 세상 돌아보면',
+    '서러움에 눈물이 나',
+    '비겁하다 (비겁하다) 욕하지 마 (욕하지 마)',
+    '더러운 뒷골목을 헤매고 다녀도',
+    '내 상처를 끌어안은 그대가 곁에 있어 행복했다',
+    '촛불처럼 (촛불처럼) 짧은 사랑 (짧은 사랑)',
+    '내 한 몸 아낌없이 바치려 했건만',
+    '저 하늘이 외면하는 그 순간',
+    '내 생에 봄날은 간다',
+    '이 세상 어딜 둘러봐도',
+    '언제나 나는 혼자였고',
+    '시린 고독과 악수하며 외길을 걸어왔다',
+    '멋진 남자로 살고 싶어',
+    '안간힘으로 버텼는데',
+    '막다른 길에 가로막혀 비참하게 부서졌다',
+    '비겁하다 (비겁하다) 욕하지 마 (욕하지 마)',
+    '더러운 뒷골목을 헤매고 다녀도',
+    '내 상처를 끌어안은 그대가',
+    '곁에 있어 행복했다',
+    '촛불처럼 (촛불처럼) 짧은 사랑 (짧은 사랑)',
+    '내 한 몸 아낌없이 바치려 했건만',
+    '저 하늘이 외면하는 그 순간',
+    '내 생에 봄날은 간다',
+    '비겁하다 (비겁하다) 욕하지 마 (욕하지 마)',
+    '더러운 뒷골목을 헤매고 다녀도',
+    '내 상처를 끌어안은 그대가 곁에 있어 행복했다',
+    '촛불처럼 (촛불처럼) 짧은 사랑 (짧은 사랑)',
+    '내 한 몸 아낌없이 바치려 했건만',
+    '저 하늘이 외면하는 그 순간',
+    '내 생에 봄날은 간다',
+    '무엇 하나 (무엇하나) 내 뜻대로 (내 뜻대로)',
+    '잡지도 가질 수도 없었던 이 세상',
+    '내 한목숨 사랑으로 남긴 채 이제는 떠나고 싶다',
+    '바람처럼 또 그렇게'
+  ]}
 ];
 const entries = [
   {t: 5.7, en: "Yeah, I'm gone", ko: '그래, 난 이미 떠났어.'},
@@ -179,8 +225,18 @@ let nodes=[];
 function fmt(s){if(!Number.isFinite(s))return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function renderLyrics(){
   root.replaceChildren();nodes=[];active=-1;
-  if(!currentTrack.hasLyrics){root.hidden=true;return}
+  if(!currentTrack.hasLyrics){root.hidden=true;root.classList.remove('static-lyrics');return}
   root.hidden=false;
+  if(currentTrack.staticLyrics){
+    root.classList.add('static-lyrics');
+    currentTrack.staticLyrics.forEach(line=>{
+      const d=document.createElement('section');d.className='line';
+      const ko=document.createElement('div');ko.className='ko';ko.textContent=line;
+      d.appendChild(ko);root.appendChild(d);
+    });
+    return;
+  }
+  root.classList.remove('static-lyrics');
   nodes=entries.map((e,i)=>{
     const d=document.createElement('section');d.className='line future';d.dataset.i=i;
     const en=document.createElement('div');en.className='en';en.textContent=e.en;
@@ -203,8 +259,8 @@ function selectTrack(track, autoplay=false){
   const wasPlaying=autoplay||!audio.paused;
   currentTrack=track;audio.pause();audio.src=track.src;audio.load();
   trackName.textContent=track.name;
-  trackInfo.textContent=track.hasLyrics?'영어 가사 · 한국어 뜻':'가사 없음';
-  earlyWrap.hidden=!track.hasLyrics;
+  trackInfo.textContent=track.staticLyrics?'가사':'영어 가사 · 한국어 뜻';
+  earlyWrap.hidden=!track.hasLyrics||!!track.staticLyrics;
   seek.value=0;seek.style.setProperty('--progress','0%');
   currentTimeEl.textContent='00:00';durationEl.textContent='00:00';
   renderLyrics();renderPlaylist();update();
@@ -219,7 +275,7 @@ function update(){
     seek.max=duration;seek.value=now;
     seek.style.setProperty('--progress',(now/duration*100)+'%');
   }else{seek.max=100;seek.value=0;seek.style.setProperty('--progress','0%')}
-  if(!currentTrack.hasLyrics)return;
+  if(!currentTrack.hasLyrics||currentTrack.staticLyrics)return;
   const t=now+(early.checked?1:0);let idx=-1;
   for(let i=0;i<entries.length;i++){if(entries[i].t<=t)idx=i;else break}
   if(idx!==active){
